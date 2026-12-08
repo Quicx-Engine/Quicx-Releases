@@ -1,6 +1,6 @@
 # Quicx releases
 
-[![Latest release](https://img.shields.io/badge/release-v2.1.0-orange)](releases/v2.1.0)
+[![Latest release](https://img.shields.io/badge/release-v2.2.0-orange)](releases/v2.2.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Prebuilt binaries of [Quicx](https://github.com/anastassow/Quicx), a task queue for devices and servers with little memory. Quicx never goes past its memory budget, and when the budget is full it keeps the most valuable work. Each binary is the whole program: the daemon and its command line, with no dependencies beyond the system C library.
@@ -29,17 +29,17 @@ quicx stop
 
 ## Download by hand
 
-v2.1.0, the latest:
+v2.2.0, the latest:
 
 | Platform | File | Size |
 |---|---|---:|
-| Linux, x86-64 | [`quicx-linux-x86_64`](releases/v2.1.0/quicx-linux-x86_64) | 37,664 B |
-| Linux, arm64 (Raspberry Pi with a 64-bit OS) | [`quicx-linux-aarch64`](releases/v2.1.0/quicx-linux-aarch64) | 36,616 B |
-| macOS, Apple Silicon | [`quicx-darwin-arm64`](releases/v2.1.0/quicx-darwin-arm64) | 88,816 B |
-| macOS, Intel | [`quicx-darwin-x86_64`](releases/v2.1.0/quicx-darwin-x86_64) | 47,559 B |
+| Linux, x86-64 | [`quicx-linux-x86_64`](releases/v2.2.0/quicx-linux-x86_64) | 37,240 B |
+| Linux, arm64 (Raspberry Pi with a 64-bit OS) | [`quicx-linux-aarch64`](releases/v2.2.0/quicx-linux-aarch64) | 35,184 B |
+| macOS, Apple Silicon | [`quicx-darwin-arm64`](releases/v2.2.0/quicx-darwin-arm64) | 89,184 B |
+| macOS, Intel | [`quicx-darwin-x86_64`](releases/v2.2.0/quicx-darwin-x86_64) | 52,014 B |
 
 ```sh
-curl -fLO https://raw.githubusercontent.com/Quicx-Engine/Quicx-Releases/main/releases/v2.1.0/quicx-linux-aarch64
+curl -fLO https://raw.githubusercontent.com/Quicx-Engine/Quicx-Releases/main/releases/v2.2.0/quicx-linux-aarch64
 chmod +x quicx-linux-aarch64
 sudo mv quicx-linux-aarch64 /usr/local/bin/quicx
 ```
@@ -51,7 +51,7 @@ The Linux builds use glibc, so they run on Debian, Ubuntu, Raspberry Pi OS, Fedo
 Every version folder has a `SHA256SUMS` file. Download it next to the binary and check:
 
 ```sh
-curl -fLO https://raw.githubusercontent.com/Quicx-Engine/Quicx-Releases/main/releases/v2.1.0/SHA256SUMS
+curl -fLO https://raw.githubusercontent.com/Quicx-Engine/Quicx-Releases/main/releases/v2.2.0/SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS          # Linux
 shasum -a 256 --ignore-missing -c SHA256SUMS      # macOS
 ```
@@ -62,6 +62,7 @@ The line for your file should end in `OK`.
 
 | Version | Published | What changed |
 |---|---|---|
+| [v2.2.0](releases/v2.2.0) | 2026-12-09 | A C client (libquicx). Delivery is at-least-once: a task whose worker disconnects goes to the next worker. The daemon no longer waits on a slow or silent client. |
 | [v2.1.0](releases/v2.1.0) | 2026-11-10 | Value-aware admission: tasks carry a level from 0 to 15, and a full budget evicts a less valuable waiting task only when the allocator proves the freed memory fits the new one. Several daemons per machine (`--port` for `status` and `stop`). `make MAX_PAYLOAD=N` for bigger tasks. |
 | [v2.0.0](releases/v2.0.0) | 2026-11-10 | A new allocator, apool: memory follows the traffic, 46,593 tasks of 100 B fit in 8 MiB, and memory goes back to the OS after a burst. Strict config validation, a separate pool for connections and workers. |
 | [v1.0.4](releases/v1.0.4) | 2026-11-05 | Fixes: tasks with a payload were not delivered, a crash on DONE without READY, a misread after a refused payload. |
